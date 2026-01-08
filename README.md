@@ -2,35 +2,35 @@
 
 ## 📋 Project Information
 
-**Student Name:** [Your Name]  
-**GitHub Username:** [Your Username]  
-**Repository URL:** [This Repository]  
+**Student Name:** [Anthony Kim]  
+**GitHub Username:** [Anthony-Kim2026]  
+**Repository URL:** [https://github.com/SC-Software-Engineering2025-2026/final-project-Anthony-Kim2026.git]  
 **Deployed URL:** [To be added after deployment]
 
 ---
 
-## 🎯 Project Overview
+ Project Overview
+Project Title Planning a trip made easier!
 
-### Project Title
-[Provide a clear, descriptive title for your React application]
+Project Description "Planning a trip made easier!" is a web app that helps groups of friends plan vacations without the stress of messy group chats. Usually, one person has to do all the work and ask everyone "What is your budget?" or "When are you free?" over and over again. This app changes that by letting everyone join a shared group and answer those questions privately.
 
-### Project Description
-[Describe your application in 2-3 paragraphs. What problem does it solve? Who is the target user? What makes it unique or valuable?]
+Once everyone puts in their information, the app does the hard work automatically. It looks at everyone's answers to find the dates that work for everyone and calculates a total group budget. Then, it searches for hotels and restaurants that actually fit those limits. Finally, the group gets to vote "Yes" or "No" on the options, so the final trip is something everyone agrees on.
 
-### Motivation
-[Why did you choose this project? What interests you about it? How does it connect to your personal interests or career goals?]
+Motivation I chose this project because I am currently trying to plan a snowboarding trip to Mammoth with my friends, and it is very difficult to get everyone on the same page. Some people have less money to spend, and some have different days off. I wanted to build a tool that solves this real-life problem for me. I am also interested in learning how to make an app where multiple users can contribute data to the same page, and how to use outside data (like Yelp or Google) to make recommendations.
 
----
+Technical Specifications
+Core Features
 
-## 🛠️ Technical Specifications
+Feature 1: The Group Lobby A "waiting room" page where I can send a link to my friends. As they join, their names appear on the screen so we know who is part of the trip.
 
-### Core Features
-- [ ] **Feature 1:** [Description]
-- [ ] **Feature 2:** [Description]
-- [ ] **Feature 3:** [Description]
-- [ ] **Feature 4:** [Description]
-- [ ] **Feature 5:** [Description]
-- [ ] **Feature 6:** [Description]
+Feature 2: Private Inputs A form where each friend enters their max budget and the dates they are free. They don't have to tell the group their budget; the app just uses the numbers for the math.
+
+Feature 3: The 'Best Fit' Calculator A function in the code that looks at all the dates to find the overlap (when everyone is free) and adds up the budgets to see how much we can spend on a hotel.
+
+Feature 4: Automatic Research (API) The app connects to the Yelp or Google Places API. It automatically searches for hotels and restaurants in the destination city (like Mammoth) that fit the group's budget and dates.
+
+Feature 5: Voting System The results from the search show up as cards. Everyone in the group can click "Vote Yes" or "Vote No" on the hotels and food spots.
+
 
 ### Technology Stack
 
