@@ -1,0 +1,33 @@
+:root{
+  --bg1: #f0f9f9;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #059669;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;margin:0;background:linear-gradient(135deg,var(--bg1),#eaf6ff);color:#111}
+.app-bg{min-height:100vh;padding-bottom:40px}
+.container{max-width:900px;margin:24px auto;padding:0 16px}
+.nav{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,0.06)}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px}
+.brand{margin:0;color:var(--accent);font-size:18px}
+.nav a{margin-left:12px;text-decoration:none;color:#374151}
+.nav a.cta{background:var(--accent);color:white;padding:6px 10px;border-radius:6px}
+.card{background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.06);margin-top:16px}
+.muted{color:var(--muted)}
+.button,.btn{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;background:var(--accent);color:white}
+.btn{background:#e5e7eb;color:#111;border:none;cursor:pointer}
+.btn.small{padding:6px 8px}
+.btn.primary{background:var(--accent);color:white}
+.form-row{display:flex;gap:8px;align-items:center}
+.input{padding:8px;border-radius:8px;border:1px solid #e6e6e6;min-width:0}
+.member-list{list-style:none;padding:0;margin:0;margin-top:8px}
+.member-item{display:flex;justify-content:space-between;padding:12px;border-radius:8px;background:#f8fafc;margin-bottom:8px}
+.prefs-form{display:flex;flex-direction:column;gap:8px}
+.results-meta{display:flex;gap:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.hotel-card{display:flex;gap:8px;align-items:center;padding:12px;border-radius:8px;background:#f8fafc}
+.hotel-card img{width:80px;height:80px;object-fit:cover;border-radius:6px}
+.hotel-name{font-weight:600}
+.loading{color:var(--muted)}
+.error{color:#b91c1c}
