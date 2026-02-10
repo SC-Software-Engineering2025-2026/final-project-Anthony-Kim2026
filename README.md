@@ -175,6 +175,64 @@ If you try to open `index.html` directly from the filesystem (file://), the app 
 
 ---
 
+## Milestone 3: Advanced Features (Auth, Real APIs, Invitations)
+
+This project includes scaffolding for Milestone 3. Sign-ins use Firebase; real hotel data is fetched via a proxy to the Yelp Fusion API; invitations are sent with EmailJS. You must create accounts and add API keys locally.
+
+### Environment variables
+Create a `.env` file in the project root with these entries (Vite uses `VITE_` prefix):
+
+```
+VITE_FIREBASE_API_KEY=your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+
+# If using the local Express proxy
+YELP_API_KEY=your_yelp_api_key
+
+# For EmailJS
+VITE_EMAILJS_SERVICE_ID=service_xxx
+VITE_EMAILJS_TEMPLATE_ID=template_xxx
+VITE_EMAILJS_PUBLIC_KEY=user_xxx
+
+# Optional: override search API URL (useful for deployed proxy)
+VITE_SEARCH_API=http://localhost:5000/api/searchHotels
+
+```
+
+### Firebase Auth setup
+1. Create a Firebase project at https://console.firebase.google.com
+2. Enable Authentication > Sign-in methods > Google
+3. Copy the config values into `.env` as shown above.
+
+### Yelp API proxy (local)
+This repo contains a small Express proxy at `server/server.js` that forwards requests to Yelp using `YELP_API_KEY` from your environment.
+
+Run locally:
+```bash
+export YELP_API_KEY="your_key"
+node server/server.js
+# or with nodemon for auto-reload
+npx nodemon server/server.js
+```
+
+Then set `VITE_SEARCH_API` to `http://localhost:5000/api/searchHotels` (or the port you choose).
+
+### EmailJS
+1. Create an account at https://www.emailjs.com
+2. Create a service and email template (include `to_email`, `inviter_name`, `lobby_link` placeholders)
+3. Add `VITE_EMAILJS_*` variables to `.env`
+
+### Running the full flow locally
+1. Install deps: `npm install`
+2. Start the local Yelp proxy (if you have a Yelp API key): `node server/server.js` (or `npx nodemon server/server.js`)
+3. Start the dev server: `npm run dev`
+4. Visit http://localhost:5173, Login, create a lobby, set preferences, and check Results.
+
+If you want, I can help set up the Firebase config and test the flow once you provide keys or authorize access.
+
+---
+
 ## 📁 Project Structure
 
 ```

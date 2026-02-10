@@ -5,6 +5,9 @@ import Home from './pages/Home'
 import Lobby from './pages/Lobby'
 import Preferences from './pages/Preferences'
 import Results from './pages/Results'
+import Login from './pages/Login'
+import UserProfile from './pages/UserProfile'
+import RequireAuth from './components/RequireAuth'
 
 export default function App() {
   return (
@@ -13,9 +16,12 @@ export default function App() {
       <main className="container">
         <Routes>
           <Route path='/' element={<Home />} />
-          <Route path='/lobby' element={<Lobby />} />
-          <Route path='/preferences' element={<Preferences />} />
-          <Route path='/results' element={<Results />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/profile' element={<RequireAuth><UserProfile /></RequireAuth>} />
+
+          <Route path='/lobby' element={<RequireAuth><Lobby /></RequireAuth>} />
+          <Route path='/preferences' element={<RequireAuth><Preferences /></RequireAuth>} />
+          <Route path='/results' element={<RequireAuth><Results /></RequireAuth>} />
         </Routes>
       </main>
     </div>
