@@ -16,6 +16,7 @@ export default function Preferences() {
         budget: current.budget || 0,
         startDate: current.dateRange?.start || '',
         endDate: current.dateRange?.end || '',
+        preferredLocation: current.preferredLocation || '',
       })
     }
   }, [current, reset])
@@ -25,6 +26,7 @@ export default function Preferences() {
     const updated = {
       budget: Number(data.budget) || 0,
       dateRange: data.startDate && data.endDate ? { start: data.startDate, end: data.endDate } : null,
+      preferredLocation: data.preferredLocation?.trim() || '',
     }
     updateMember(current.id, updated)
     navigate('/results')
@@ -42,6 +44,9 @@ export default function Preferences() {
         <label>Available Dates</label>
         <input type='date' {...register('startDate')} className="input" />
         <input type='date' {...register('endDate')} className="input" />
+
+        <label>Preferred Location</label>
+        <input type='text' {...register('preferredLocation')} className="input" placeholder="e.g., Los Angeles" />
 
         <button className="btn primary" type='submit'>Save & View Results</button>
       </form>

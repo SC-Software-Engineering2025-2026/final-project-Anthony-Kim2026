@@ -17,6 +17,16 @@ export default function Login() {
     }
   }
 
+  if (auth?.authEnabled === false) {
+    return (
+      <div className="card">
+        <h3>Auth not configured</h3>
+        <p className="muted">Set VITE_FIREBASE_* env vars to enable Google sign-in.</p>
+        <button className="btn primary" onClick={() => navigate('/')}>Continue</button>
+      </div>
+    )
+  }
+
   return (
     <div className="card">
       <h3>Sign in</h3>

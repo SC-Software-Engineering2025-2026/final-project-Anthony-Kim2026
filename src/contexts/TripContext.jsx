@@ -5,6 +5,7 @@ export const TripContext = createContext(null)
 export const TripProvider = ({ children }) => {
   const [groupMembers, setGroupMembers] = useState([])
   const [currentMemberId, setCurrentMemberId] = useState(null)
+  const [groupLocation, setGroupLocation] = useState('')
 
   const addMember = (name) => {
     const member = {
@@ -24,7 +25,15 @@ export const TripProvider = ({ children }) => {
 
   return (
     <TripContext.Provider
-      value={{ groupMembers, addMember, updateMember, currentMemberId, setCurrentMemberId }}
+      value={{
+        groupMembers,
+        addMember,
+        updateMember,
+        currentMemberId,
+        setCurrentMemberId,
+        groupLocation,
+        setGroupLocation,
+      }}
     >
       {children}
     </TripContext.Provider>

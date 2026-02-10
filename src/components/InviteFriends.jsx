@@ -6,6 +6,11 @@ export default function InviteFriends({ lobbyId }) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
   const { user } = useAuth() || {}
+  const emailEnabled = Boolean(
+    import.meta.env.VITE_EMAILJS_SERVICE_ID &&
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID &&
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+  )
 
   const handleSend = async (e) => {
     e.preventDefault()
@@ -26,10 +31,15 @@ export default function InviteFriends({ lobbyId }) {
   return (
     <div className="card">
       <h4>Invite a friend</h4>
-      <form onSubmit={handleSend} className="prefs-form">
-        <input className="input" placeholder="Friend's email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <button className="btn primary" type="submit">Send Invite</button>
-      </form>
+      {!emailEnabled && (
+        <div className="muted">Email is disabled until VITE_EMAILJS_* env vars are set.</div>
+      )}
+      {emailEnabled && (
+        <form onSubmit={handleSend} className="prefs-form">
+          <input className="input" placeholder="Friend's email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button className="btn primary" type="submit">Send Invite</button>
+        </form>
+      )}
       {status === 'sending' && <div className="muted">Sending…</div>}
       {status === 'sent' && <div>Invitation sent!</div>}
       {status === 'error' && <div className="error">Failed to send</div>}
