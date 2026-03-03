@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import InviteFriends from '../components/InviteFriends'
 
 export default function Lobby() {
-  const { groupMembers, addMember, setCurrentMemberId, groupLocation, setGroupLocation } = useContext(TripContext)
+  const { groupMembers, addMember, setCurrentMemberId, groupLocation, setGroupLocation, currentMemberId } = useContext(TripContext)
   const [name, setName] = useState('')
   const [location, setLocation] = useState(groupLocation || '')
   const navigate = useNavigate()
@@ -16,50 +16,109 @@ export default function Lobby() {
     setCurrentMemberId(member.id)
   }
 
+  const currentMember = groupMembers.find(m => m.id === currentMemberId)
+
   return (
     <section className="card">
-      <h3>Lobby</h3>
+      <h2 className="section-title">🚀 Trip Lobby</h2>
+      <p className="muted" style={{marginBottom: '20px'}}>
+        Join the group and invite your friends! Everyone can add their travel preferences privately.
+      </p>
 
-      <div className="form-row">
-        <input className="input" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="btn primary" onClick={handleJoin}>Join Group</button>
-        <button className="btn" onClick={() => navigate('/preferences')}>Edit Preferences</button>
+      {currentMember && (
+        <div className="success" style={{marginBottom: '20px'}}>
+          ✓ You're signed in as <strong>{currentMember.name}</strong>
+        </div>
+      )}
+
+      <div className="card" style={{background: 'linear-gradient(135deg, #ede9fe, #dbeafe)', marginTop: 0}}>
+        <h3 style={{marginTop: 0}}>Join the Trip</h3>
+        <div className="form-row">
+          <input 
+            className="input" 
+            placeholder="Enter your name" 
+            value={name} 
+            onChange={(e) => setName(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && handleJoin()}
+          />
+          <button className="btn primary" onClick={handleJoin}>Join Group</button>
+        </div>
       </div>
 
-      <div className="form-row" style={{ marginTop: 12 }}>
-        <input
-          className="input"
-          placeholder="Group location (e.g., San Diego)"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-        />
-        <button
-          className="btn"
-          onClick={() => setGroupLocation(location.trim())}
-        >
-          Set Location
-        </button>
-        {groupLocation && <span className="muted">Current: {groupLocation}</span>}
+      <div className="card" style={{background: 'linear-gradient(135deg, #fef3c7, #fde68a)', marginTop: '20px'}}>
+        <h3 style={{marginTop: 0}}>📍 Set Destination</h3>
+        <div className="form-row">
+          <input
+            className="input"
+            placeholder="Where are you going? (e.g., Mammoth, CA)"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && setGroupLocation(location.trim())}
+          />
+          <button
+            className="btn primary"
+            onClick={() => setGroupLocation(location.trim())}
+          >
+            Set Location
+          </button>
+        </div>
+        {groupLocation && (
+          <div style={{marginTop: '12px', padding: '10px', background: 'white', borderRadius: '8px'}}>
+            <strong>Current Destination:</strong> {groupLocation}
+          </div>
+        )}
       </div>
 
-      <div>
-        <h4>Group Members</h4>
+      <div style={{marginTop: '30px'}}>
+        <h3 className="section-title">👥 Group Members ({groupMembers.length})</h3>
+        {groupMembers.length === 0 && (
+          <div className="muted" style={{textAlign: 'center', padding: '40px'}}>
+            No members yet. Be the first to join!
+          </div>
+        )}
         <ul className="member-list">
           {groupMembers.map((m) => (
-            <li key={m.id} className="member-item">
-              <div>
-                <div className="member-name">{m.name}</div>
-                <div className="muted">
-                  Budget: ${m.budget} — Dates: {m.dateRange ? `${m.dateRange.start} → ${m.dateRange.end}` : 'N/A'}
-                  {m.preferredLocation ? ` — Location: ${m.preferredLocation}` : ''}
+            <li key={m.id} className="member-item" style={{
+              border: currentMemberId === m.id ? '3px solid var(--accent)' : '2px solid transparent'
+            }}>
+              <div style={{flex: 1}}>
+                <div className="member-name">
+                  {m.name}
+                  {currentMemberId === m.id && <span className="badge success" style={{marginLeft: '10px'}}>You</span>}
+                </div>
+                <div className="muted" style={{fontSize: '14px', marginTop: '6px'}}>
+                  💵 Budget: ${m.budget || 0} 
+                  {m.dateRange ? ` | 📅 ${m.dateRange.start} → ${m.dateRange.end}` : ' | 📅 No dates set'}
+                  {m.preferredLocation ? ` | 📍 ${m.preferredLocation}` : ''}
                 </div>
               </div>
-              <div>
-                <button className="btn small" onClick={() => setCurrentMemberId(m.id)}>Set as Me</button>
+              <div style={{display: 'flex', gap: '8px'}}>
+                <button className="btn small" onClick={() => setCurrentMemberId(m.id)}>
+                  {currentMemberId === m.id ? '✓ You' : 'Set as Me'}
+                </button>
+                <button 
+                  className="btn small primary" 
+                  onClick={() => {
+                    setCurrentMemberId(m.id)
+                    navigate('/preferences')
+                  }}
+                >
+                  Edit Preferences
+                </button>
               </div>
             </li>
           ))}
         </ul>
+      </div>
+
+      <div style={{marginTop: '30px'}}>
+        <button 
+          className="btn primary" 
+          onClick={() => navigate('/results')}
+          style={{width: '100%', padding: '16px', fontSize: '18px', fontWeight: '700'}}
+        >
+          View Results & Vote →
+        </button>
       </div>
 
       <InviteFriends lobbyId={groupLocation || 'default'} />

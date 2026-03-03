@@ -18,12 +18,22 @@ export default function App() {
           <Route path='/' element={<Home />} />
           <Route path='/login' element={<Login />} />
           <Route path='/profile' element={<RequireAuth><UserProfile /></RequireAuth>} />
-
           <Route path='/lobby' element={<RequireAuth><Lobby /></RequireAuth>} />
           <Route path='/preferences' element={<RequireAuth><Preferences /></RequireAuth>} />
           <Route path='/results' element={<RequireAuth><Results /></RequireAuth>} />
         </Routes>
       </main>
+      <footer style={{
+        textAlign: 'center',
+        padding: '20px',
+        color: 'white',
+        fontSize: '14px',
+        marginTop: '40px',
+        textShadow: '0 2px 4px rgba(0,0,0,0.3)'
+      }}>
+        <div>✈️ TripSync - Making group travel planning effortless</div>
+        <div style={{opacity: 0.8, marginTop: '8px'}}>Built with React, Firebase & ❤️ | © 2026 Anthony Kim</div>
+      </footer>
     </div>
   )
 }
